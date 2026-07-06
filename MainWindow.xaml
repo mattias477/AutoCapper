@@ -1,11 +1,13 @@
 ﻿<Window x:Class="AutoCapper.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="AutoCapper" Height="600" Width="440"
+        Title="AutoCapper" Height="680" Width="440"
         ResizeMode="CanMinimize"
         FontFamily="Segoe UI">
     <Grid Margin="16">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -37,19 +39,24 @@
         <TextBlock Grid.Row="4" Text="Interval (seconds)" FontWeight="Bold" Margin="0,0,0,6"/>
         <TextBox x:Name="IntervalTextBox" Grid.Row="5" Text="5" Padding="6" Margin="0,0,0,12"/>
 
+        <!-- Number of screenshots -->
+        <TextBlock Grid.Row="6" Text="Number of screenshots (0 = unlimited)" FontWeight="Bold" Margin="0,0,0,6"/>
+        <TextBox x:Name="CountTextBox" Grid.Row="7" Text="0" Padding="6" Margin="0,0,0,12"/>
+
         <!-- Save Folder -->
-        <TextBlock Grid.Row="6" Text="Save Folder" FontWeight="Bold" Margin="0,0,0,6"/>
-        <DockPanel Grid.Row="7" Margin="0,0,0,12">
+        <TextBlock Grid.Row="8" Text="Save Folder" FontWeight="Bold" Margin="0,0,0,6"/>
+        <DockPanel Grid.Row="9" Margin="0,0,0,12">
             <Button x:Name="BrowseButton" DockPanel.Dock="Right" Content="Browse" Padding="10,4" Click="BrowseButton_Click"/>
             <TextBlock x:Name="FolderLabel" Text="" Foreground="Gray" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,10,0"/>
         </DockPanel>
 
-        <!-- Start/Stop -->
-        <Button x:Name="ToggleButton" Grid.Row="8" Content="Start" Height="40" FontWeight="Bold"
-                Background="#2E7D32" Foreground="White" Margin="0,0,0,12" Click="ToggleButton_Click"/>
+        <!-- Start/Stop + PDF -->
+        <Button x:Name="ToggleButton" Grid.Row="10" Content="Start" Height="40" FontWeight="Bold"
+                Background="#2E7D32" Foreground="White" Margin="0,0,0,8" Click="ToggleButton_Click"/>
 
-        <!-- Log -->
-        <DockPanel Grid.Row="9">
+        <!-- Log + PDF button -->
+        <DockPanel Grid.Row="11">
+            <Button x:Name="PdfButton" DockPanel.Dock="Bottom" Content="Combine Images to PDF..." Height="32" Margin="0,8,0,0" Click="PdfButton_Click"/>
             <TextBlock DockPanel.Dock="Top" Text="Log" FontWeight="Bold" Margin="0,0,0,6"/>
             <ListBox x:Name="LogListBox"/>
         </DockPanel>
