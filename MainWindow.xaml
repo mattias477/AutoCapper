@@ -1,0 +1,57 @@
+﻿<Window x:Class="AutoCapper.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AutoCapper" Height="600" Width="440"
+        ResizeMode="CanMinimize"
+        FontFamily="Segoe UI">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Click Point -->
+        <TextBlock Grid.Row="0" Text="Click Point" FontWeight="Bold" Margin="0,0,0,6"/>
+        <DockPanel Grid.Row="1" Margin="0,0,0,12">
+            <Button x:Name="PickPointButton" DockPanel.Dock="Right" Content="Pick Point (3s)" Padding="10,4" Click="PickPointButton_Click"/>
+            <TextBlock x:Name="PointLabel" Text="Not set" Foreground="Gray" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        </DockPanel>
+
+        <!-- Capture Area -->
+        <TextBlock Grid.Row="2" Text="Capture Area" FontWeight="Bold" Margin="0,0,0,6"/>
+        <DockPanel Grid.Row="3" Margin="0,0,0,12">
+            <Button x:Name="SelectAreaButton" DockPanel.Dock="Right" Content="Select Area" Padding="10,4" Click="SelectAreaButton_Click"/>
+            <Button x:Name="FullScreenButton" DockPanel.Dock="Right" Content="Full Screen" Padding="10,4" Margin="0,0,6,0" Click="FullScreenButton_Click"/>
+            <TextBlock x:Name="RegionLabel" Text="Full screen" Foreground="Gray" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        </DockPanel>
+
+        <!-- Interval -->
+        <TextBlock Grid.Row="4" Text="Interval (seconds)" FontWeight="Bold" Margin="0,0,0,6"/>
+        <TextBox x:Name="IntervalTextBox" Grid.Row="5" Text="5" Padding="6" Margin="0,0,0,12"/>
+
+        <!-- Save Folder -->
+        <TextBlock Grid.Row="6" Text="Save Folder" FontWeight="Bold" Margin="0,0,0,6"/>
+        <DockPanel Grid.Row="7" Margin="0,0,0,12">
+            <Button x:Name="BrowseButton" DockPanel.Dock="Right" Content="Browse" Padding="10,4" Click="BrowseButton_Click"/>
+            <TextBlock x:Name="FolderLabel" Text="" Foreground="Gray" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        </DockPanel>
+
+        <!-- Start/Stop -->
+        <Button x:Name="ToggleButton" Grid.Row="8" Content="Start" Height="40" FontWeight="Bold"
+                Background="#2E7D32" Foreground="White" Margin="0,0,0,12" Click="ToggleButton_Click"/>
+
+        <!-- Log -->
+        <DockPanel Grid.Row="9">
+            <TextBlock DockPanel.Dock="Top" Text="Log" FontWeight="Bold" Margin="0,0,0,6"/>
+            <ListBox x:Name="LogListBox"/>
+        </DockPanel>
+    </Grid>
+</Window>
